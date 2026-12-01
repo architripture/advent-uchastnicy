@@ -309,7 +309,7 @@ body.lastday .inv .pl{display:none}
     <button class="btn" id="pdf">Сохранить практики и ответы в PDF</button>
   </div>
 </section>
-<footer>Маша Хёрд, автор книги «Архитектор эмоций». Окошки открываются по времени Новой Зеландии.</footer>
+<footer>Маша Хёрд, автор книги «Архитектор эмоций». Окошки открываются в 00:00 по Москве.</footer>
 </div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dtitle">
@@ -330,7 +330,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(K+k);if(v===nu
 function nzDay(){
   const q=new URLSearchParams(location.search);
   if(q.has('all')||false)return 13;
-  const s=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const s=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const [y,m,d]=s.split('-').map(Number);
   if(y>2026||(y===2026&&m===12&&d>13))return 13;
   if(y===2026&&m===12)return d;
@@ -384,13 +384,13 @@ function renderGrid(){
   if(done===13&&!ls('allDone')){ls('allDone','1');setTimeout(()=>{burst(innerWidth/2,innerHeight/2,160);toast('Все 13 дней пройдены! <span class="scr">ты молодец</span>')},300)}
 }
 
-/* отсчёт: до следующего окошка (полночь по НЗ) или до воркшопа */
-function nzParts(){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const o={};f.forEach(p=>o[p.type]=+p.value);return o}
+/* отсчёт: до следующего окошка (полночь по МСК) или до воркшопа */
+function nzParts(){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const o={};f.forEach(p=>o[p.type]=+p.value);return o}
 function tick(){
   const el=document.getElementById('cd');const p=nzParts();
   const secDay=p.hour*3600+p.minute*60+p.second;let left,label;
   const dec=p.year===2026&&p.month===12;
-  if(dec&&p.day===13&&secDay<21*3600){left=21*3600-secDay;label='до встречи в Zoom'}
+  if(dec&&p.day===13&&secDay<11*3600){left=11*3600-secDay;label='до встречи в Zoom'}
   else if(dec&&p.day<13){left=86400-secDay;label=`до окошка ${p.day+1}`}
   else if(!dec&&(p.year<2026||p.month<12)){el.innerHTML='';return}
   else {el.innerHTML='';return}
